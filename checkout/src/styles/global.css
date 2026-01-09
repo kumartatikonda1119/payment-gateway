@@ -1,0 +1,214 @@
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 480px;
+  margin: 40px auto;
+  background: white;
+  padding: 48px 36px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  color: #1a202c;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.page > h2:first-child {
+  margin-top: 0;
+}
+
+button {
+  padding: 14px 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  cursor: pointer;
+  margin-top: 16px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: #f7fafc;
+}
+
+input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+input::placeholder {
+  color: #cbd5e0;
+}
+
+[data-test-id="payment-methods"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+[data-test-id="payment-methods"] button {
+  margin: 0;
+  background: #f7fafc;
+  color: #4a5568;
+  border: 2px solid #e2e8f0;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+[data-test-id="payment-methods"] button:hover {
+  background: #edf2f7;
+  border-color: #667eea;
+}
+
+[data-test-id="payment-methods"] button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: #667eea;
+}
+
+form {
+  margin-top: 24px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 24px auto;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.success-icon {
+  font-size: 48px;
+  text-align: center;
+  margin: 24px 0;
+}
+
+.error-icon {
+  font-size: 48px;
+  text-align: center;
+  margin: 24px 0;
+  color: #dc2626;
+}
+
+[data-test-id="order-summary"] {
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border-left: 4px solid #667eea;
+}
+
+[data-test-id="order-summary"] h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+[data-test-id="order-summary"] > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 15px;
+}
+
+[data-test-id="order-summary"] span:first-child {
+  color: #718096;
+  font-weight: 500;
+}
+
+[data-test-id="order-summary"] span:last-child {
+  color: #1a202c;
+  font-weight: 600;
+}
+
+[data-test-id="processing-state"],
+[data-test-id="success-state"],
+[data-test-id="error-state"] {
+  text-align: center;
+  padding: 32px 24px;
+}
+
+[data-test-id="processing-message"],
+[data-test-id="success-message"],
+[data-test-id="error-message"] {
+  display: block;
+  margin-top: 16px;
+  color: #4a5568;
+  font-size: 14px;
+}
+
+[data-test-id="payment-id"],
+[data-test-id="retry-button"] {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-weight: 600;
+  color: #667eea;
+}
+
+@media (max-width: 480px) {
+  .page {
+    margin: 20px;
+    padding: 32px 24px;
+    border-radius: 16px;
+  }
+  
+  [data-test-id="payment-methods"] {
+    grid-template-columns: 1fr;
